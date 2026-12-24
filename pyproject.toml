@@ -74,7 +74,7 @@ docs = [
 ]
 test = [
     "coverage[toml]",
-    "faker",
+    "faker[tzdata]",
     "pre-commit",
     "pytest",
     "pytest-cov",

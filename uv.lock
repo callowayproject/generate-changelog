@@ -589,6 +589,11 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/fc/ec/3c4b78eb0d2f6a81fb8cc9286745845bff661e6815741eff7a6ac5fcc9ea/faker-40.11.1-py3-none-any.whl", hash = "sha256:3af3a213ba8fb33ce6ba2af7aef2ac91363dae35d0cec0b2b0337d189e5bee2a", size = 1989484, upload-time = "2026-03-23T14:05:48.793Z" },
 ]
 
+[package.optional-dependencies]
+tzdata = [
+    { name = "tzdata" },
+]
+
 [[package]]
 name = "filelock"
 version = "3.25.2"
@@ -646,7 +651,7 @@ docs = [
 ]
 test = [
     { name = "coverage", extra = ["toml"] },
-    { name = "faker" },
+    { name = "faker", extra = ["tzdata"] },
     { name = "pre-commit" },
     { name = "pytest" },
     { name = "pytest-cov" },
@@ -690,7 +695,7 @@ docs = [
 ]
 test = [
     { name = "coverage", extras = ["toml"] },
-    { name = "faker" },
+    { name = "faker", extras = ["tzdata"] },
     { name = "pre-commit" },
     { name = "pytest" },
     { name = "pytest-cov" },
