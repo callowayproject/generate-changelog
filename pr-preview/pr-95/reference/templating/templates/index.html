@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../../assets/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="../../../assets/css/field-list.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2065,17 +2065,16 @@
 
 
   
-      class-attribute
       instance-attribute
   " href="../../api/generate_changelog/configuration/#generate_changelog.configuration.Configuration.template_dirs"><code>custom templates</code></a>.</p>
 <p>The core of the changelog is the commit. The rest is just a grouping of the commits in a desired method.</p>
 <h2 id="basemdjinja">base.md.jinja<a class="headerlink" href="#basemdjinja" title="Permanent link">&para;</a></h2>
 <p>The base template is rendered when generating the changelog from scratch. Incremental generations will only use the <a href="#headingmdjinja">heading</a> and <a href="#versionsmdjinja">versions</a> templates.</p>
-<div class="highlight"><span class="filename">base.md.jinja</span><pre><span></span><code><span class="cp">{%</span> <span class="k">include</span> <span class="s2">&quot;heading.md.jinja&quot;</span> <span class="cp">%}</span>
+<div class="highlight"><span class="filename">base.md.jinja</span><pre><span></span><code><span class="cp">{%</span> <span class="k">include</span> <span class="s2">"heading.md.jinja"</span> <span class="cp">%}</span>
 
-<span class="cp">{%</span> <span class="k">include</span> <span class="s2">&quot;versions.md.jinja&quot;</span> <span class="cp">%}</span>
+<span class="cp">{%</span> <span class="k">include</span> <span class="s2">"versions.md.jinja"</span> <span class="cp">%}</span>
 
-<span class="cp">{%</span> <span class="k">include</span> <span class="s2">&quot;footer.md.jinja&quot;</span> <span class="cp">%}</span>
+<span class="cp">{%</span> <span class="k">include</span> <span class="s2">"footer.md.jinja"</span> <span class="cp">%}</span>
 </code></pre></div>
 <h2 id="headingmdjinja">heading.md.jinja<a class="headerlink" href="#headingmdjinja" title="Permanent link">&para;</a></h2>
 <p>The heading template is rendered for the title of the changelog.</p>
@@ -2083,7 +2082,7 @@
 </code></pre></div>
 <h2 id="versionsmdjinja">versions.md.jinja<a class="headerlink" href="#versionsmdjinja" title="Permanent link">&para;</a></h2>
 <div class="highlight"><span class="filename">versions.md.jinja</span><pre><span></span><code><span class="cp">{%</span> <span class="k">for</span> <span class="nv">version</span> <span class="k">in</span> <span class="nv">versions</span> -<span class="cp">%}</span>
-<span class="cp">{%</span> <span class="k">include</span> <span class="s2">&quot;version_heading.md.jinja&quot;</span> <span class="cp">%}</span>
+<span class="cp">{%</span> <span class="k">include</span> <span class="s2">"version_heading.md.jinja"</span> <span class="cp">%}</span>
 
 <span class="cp">{%</span> <span class="k">for</span> <span class="nv">grp_commit</span> <span class="k">in</span> <span class="nv">version.grouped_commits</span> -<span class="cp">%}</span>
 <span class="x">    </span><span class="cp">{%</span> <span class="k">if</span> <span class="nb">loop</span><span class="nv">.previtem</span> <span class="k">is</span> <span class="nf">defined</span> <span class="cp">%}</span>
@@ -2092,11 +2091,11 @@
 <span class="x">        </span><span class="cp">{%</span> <span class="k">set</span> <span class="nv">heading_level</span> <span class="o">=</span> <span class="m">0</span> <span class="cp">%}</span>
 <span class="x">    </span><span class="cp">{%</span>- <span class="k">endif</span> <span class="cp">%}</span>
 <span class="x">    </span><span class="cp">{%</span> <span class="k">for</span> <span class="nv">level</span> <span class="k">in</span> <span class="nv">range</span><span class="o">(</span><span class="nv">heading_level</span><span class="o">,</span> <span class="nv">group_depth</span><span class="o">)</span> -<span class="cp">%}</span>
-<span class="x">        </span><span class="cp">{%</span> <span class="k">include</span> <span class="s2">&quot;section_heading.md.jinja&quot;</span> <span class="cp">%}</span>
+<span class="x">        </span><span class="cp">{%</span> <span class="k">include</span> <span class="s2">"section_heading.md.jinja"</span> <span class="cp">%}</span>
 <span class="x">    </span><span class="cp">{%</span> <span class="k">endfor</span> <span class="cp">%}</span>
 
 <span class="x">    </span><span class="cp">{%</span> <span class="k">for</span> <span class="nv">commit</span> <span class="k">in</span> <span class="nv">grp_commit.commits</span> <span class="cp">%}</span>
-<span class="x">        </span><span class="cp">{%</span> <span class="k">include</span> <span class="s2">&quot;commit.md.jinja&quot;</span> <span class="cp">%}</span>
+<span class="x">        </span><span class="cp">{%</span> <span class="k">include</span> <span class="s2">"commit.md.jinja"</span> <span class="cp">%}</span>
 <span class="x">    </span><span class="cp">{%</span> <span class="k">endfor</span> <span class="cp">%}</span>
 <span class="cp">{%</span>- <span class="k">endfor</span> <span class="cp">%}</span>
 <span class="cp">{%</span>- <span class="k">endfor</span> <span class="cp">%}</span>
@@ -2106,7 +2105,6 @@
 
 
   
-      class-attribute
       instance-attribute
   " href="../../api/generate_changelog/configuration/#generate_changelog.configuration.Configuration.group_by"><code>group_by</code></a> configuration, sorted. </p>
 <table>
@@ -2172,16 +2170,16 @@
 </table>
 <p>This is consolidated into the context that looks something like this (See the <a href="../version-context/">VersionContext</a> for better information):</p>
 <div class="highlight"><pre><span></span><code><span class="n">simplified_version_context</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;1.0.1&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;grouped_commits&quot;</span><span class="p">:</span> <span class="p">{</span>
-        <span class="p">(</span><span class="s2">&quot;Alice&quot;</span><span class="p">,</span> <span class="s2">&quot;Changes&quot;</span><span class="p">):</span> <span class="p">[</span><span class="s2">&quot;commit8&quot;</span><span class="p">],</span>
-        <span class="p">(</span><span class="s2">&quot;Alice&quot;</span><span class="p">,</span> <span class="s2">&quot;New&quot;</span><span class="p">):</span> <span class="p">[</span><span class="s2">&quot;commit2&quot;</span><span class="p">,</span> <span class="s2">&quot;commit5&quot;</span><span class="p">],</span>
-        <span class="p">(</span><span class="s2">&quot;Bob&quot;</span><span class="p">,</span> <span class="s2">&quot;Changes&quot;</span><span class="p">):</span> <span class="p">[</span><span class="s2">&quot;commit7&quot;</span><span class="p">],</span>
-        <span class="p">(</span><span class="s2">&quot;Bob&quot;</span><span class="p">,</span> <span class="s2">&quot;Fixes&quot;</span><span class="p">):</span> <span class="p">[</span><span class="s2">&quot;commit10&quot;</span><span class="p">],</span>
-        <span class="p">(</span><span class="s2">&quot;Bob&quot;</span><span class="p">,</span> <span class="s2">&quot;New&quot;</span><span class="p">):</span> <span class="p">[</span><span class="s2">&quot;commit1&quot;</span><span class="p">,</span> <span class="s2">&quot;commit4&quot;</span><span class="p">],</span>
-        <span class="p">(</span><span class="s2">&quot;Charly&quot;</span><span class="p">,</span> <span class="s2">&quot;Changes&quot;</span><span class="p">):</span> <span class="p">[</span><span class="s2">&quot;commit6&quot;</span><span class="p">],</span>
-        <span class="p">(</span><span class="s2">&quot;Charly&quot;</span><span class="p">,</span> <span class="s2">&quot;Fixes&quot;</span><span class="p">):</span> <span class="p">[</span><span class="s2">&quot;commit9&quot;</span><span class="p">],</span>
-        <span class="p">(</span><span class="s2">&quot;Charly&quot;</span><span class="p">,</span> <span class="s2">&quot;New&quot;</span><span class="p">):</span> <span class="p">[</span><span class="s2">&quot;commit3&quot;</span><span class="p">],</span>
+    <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"1.0.1"</span><span class="p">,</span>
+    <span class="s2">"grouped_commits"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="p">(</span><span class="s2">"Alice"</span><span class="p">,</span> <span class="s2">"Changes"</span><span class="p">):</span> <span class="p">[</span><span class="s2">"commit8"</span><span class="p">],</span>
+        <span class="p">(</span><span class="s2">"Alice"</span><span class="p">,</span> <span class="s2">"New"</span><span class="p">):</span> <span class="p">[</span><span class="s2">"commit2"</span><span class="p">,</span> <span class="s2">"commit5"</span><span class="p">],</span>
+        <span class="p">(</span><span class="s2">"Bob"</span><span class="p">,</span> <span class="s2">"Changes"</span><span class="p">):</span> <span class="p">[</span><span class="s2">"commit7"</span><span class="p">],</span>
+        <span class="p">(</span><span class="s2">"Bob"</span><span class="p">,</span> <span class="s2">"Fixes"</span><span class="p">):</span> <span class="p">[</span><span class="s2">"commit10"</span><span class="p">],</span>
+        <span class="p">(</span><span class="s2">"Bob"</span><span class="p">,</span> <span class="s2">"New"</span><span class="p">):</span> <span class="p">[</span><span class="s2">"commit1"</span><span class="p">,</span> <span class="s2">"commit4"</span><span class="p">],</span>
+        <span class="p">(</span><span class="s2">"Charly"</span><span class="p">,</span> <span class="s2">"Changes"</span><span class="p">):</span> <span class="p">[</span><span class="s2">"commit6"</span><span class="p">],</span>
+        <span class="p">(</span><span class="s2">"Charly"</span><span class="p">,</span> <span class="s2">"Fixes"</span><span class="p">):</span> <span class="p">[</span><span class="s2">"commit9"</span><span class="p">],</span>
+        <span class="p">(</span><span class="s2">"Charly"</span><span class="p">,</span> <span class="s2">"New"</span><span class="p">):</span> <span class="p">[</span><span class="s2">"commit3"</span><span class="p">],</span>
     <span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -2204,19 +2202,19 @@
 </code></pre></div>
 <h2 id="version_headingmdjinja">version_heading.md.jinja<a class="headerlink" href="#version_headingmdjinja" title="Permanent link">&para;</a></h2>
 <p>The version heading template is rendered for the title of each tagged version.</p>
-<div class="highlight"><span class="filename">version_heading.md.jinja</span><pre><span></span><code><span class="x">## </span><span class="cp">{{</span> <span class="nv">version.label</span> <span class="cp">}}</span><span class="x"> (</span><span class="cp">{{</span> <span class="nv">version.date_time.strftime</span><span class="o">(</span><span class="s2">&quot;%Y-%m-%d&quot;</span><span class="o">)</span> <span class="cp">}}</span><span class="x">)</span>
+<div class="highlight"><span class="filename">version_heading.md.jinja</span><pre><span></span><code><span class="x">## </span><span class="cp">{{</span> <span class="nv">version.label</span> <span class="cp">}}</span><span class="x"> (</span><span class="cp">{{</span> <span class="nv">version.date_time.strftime</span><span class="o">(</span><span class="s2">"%Y-%m-%d"</span><span class="o">)</span> <span class="cp">}}</span><span class="x">)</span>
 </code></pre></div>
 <h2 id="section_headingmdjinja">section_heading.md.jinja<a class="headerlink" href="#section_headingmdjinja" title="Permanent link">&para;</a></h2>
 <p>The section heading template is rendered for the value changes in the grouping. The heading level is adjusted based on the <code>level</code> parameter set in the <code>version_heading.md.jinja</code> template.</p>
-<div class="highlight"><span class="filename">section_heading.md.jinja</span><pre><span></span><code><span class="x">###</span><span class="cp">{{</span> <span class="s2">&quot;#&quot;</span> <span class="o">*</span> <span class="nv">level</span> <span class="cp">}}</span><span class="x"> </span><span class="cp">{{</span> <span class="nv">grp_commit.grouping</span><span class="o">[</span><span class="nv">level</span><span class="o">]</span> <span class="k">or</span> <span class="s2">&quot;Other&quot;</span> <span class="cp">}}</span>
+<div class="highlight"><span class="filename">section_heading.md.jinja</span><pre><span></span><code><span class="x">###</span><span class="cp">{{</span> <span class="s2">"#"</span> <span class="o">*</span> <span class="nv">level</span> <span class="cp">}}</span><span class="x"> </span><span class="cp">{{</span> <span class="nv">grp_commit.grouping</span><span class="o">[</span><span class="nv">level</span><span class="o">]</span> <span class="k">or</span> <span class="s2">"Other"</span> <span class="cp">}}</span>
 </code></pre></div>
 <h2 id="commitmdjinja">commit.md.jinja<a class="headerlink" href="#commitmdjinja" title="Permanent link">&para;</a></h2>
 <p>This template is rendered for each commit.</p>
 <div class="highlight"><span class="filename">commit.md.jinja</span><pre><span></span><code><span class="x">- </span><span class="cp">{{</span> <span class="nv">commit.summary</span> <span class="cp">}}</span>
 <span class="x">  </span><span class="cp">{{</span> <span class="nv">commit.body</span><span class="o">|</span><span class="nf">indent</span><span class="o">(</span><span class="m">2</span><span class="o">,</span> <span class="nv">first</span><span class="o">=</span><span class="kp">True</span><span class="o">)</span> <span class="cp">}}</span>
-<span class="x">  </span><span class="cp">{%</span> <span class="k">for</span> <span class="nv">key</span><span class="o">,</span> <span class="nv">val</span> <span class="k">in</span> <span class="nv">commit.metadata</span><span class="o">[</span><span class="s2">&quot;trailers&quot;</span><span class="o">]</span><span class="nv">.items</span><span class="o">()</span> <span class="cp">%}</span>
+<span class="x">  </span><span class="cp">{%</span> <span class="k">for</span> <span class="nv">key</span><span class="o">,</span> <span class="nv">val</span> <span class="k">in</span> <span class="nv">commit.metadata</span><span class="o">[</span><span class="s2">"trailers"</span><span class="o">]</span><span class="nv">.items</span><span class="o">()</span> <span class="cp">%}</span>
 <span class="x">  </span><span class="cp">{%</span> <span class="k">if</span> <span class="nv">key</span> <span class="k">not</span> <span class="k">in</span> <span class="nv">valid_author_tokens</span> <span class="cp">%}</span>
-<span class="x">  **</span><span class="cp">{{</span> <span class="nv">key</span> <span class="cp">}}</span><span class="x">:** </span><span class="cp">{{</span> <span class="nv">val</span><span class="o">|</span><span class="nf">join</span><span class="o">(</span><span class="s2">&quot;, &quot;</span><span class="o">)</span> <span class="cp">}}</span>
+<span class="x">  **</span><span class="cp">{{</span> <span class="nv">key</span> <span class="cp">}}</span><span class="x">:** </span><span class="cp">{{</span> <span class="nv">val</span><span class="o">|</span><span class="nf">join</span><span class="o">(</span><span class="s2">", "</span><span class="o">)</span> <span class="cp">}}</span>
 
 <span class="x">  </span><span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span>
 <span class="cp">{%</span> <span class="k">endfor</span> <span class="cp">%}</span>
@@ -2231,6 +2229,9 @@
 
 
 
+
+  
+  
 
 
   <aside class="md-source-file">
@@ -2303,10 +2304,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.path", "navigation.indexes", "navigation.top", "content.action.edit", "content.action.view", "content.code.annotate", "content.tabs.link", "toc.integrate"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.path", "navigation.indexes", "navigation.top", "content.action.edit", "content.action.view", "content.code.annotate", "content.tabs.link", "toc.integrate"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js?config=TeX-MML-AM_CHTML"></script>
       

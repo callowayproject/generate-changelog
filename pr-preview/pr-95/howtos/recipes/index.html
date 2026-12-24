@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../assets/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="../../assets/css/field-list.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2080,7 +2080,6 @@
 
 
   
-      class-attribute
       instance-attribute
   " href="../../reference/api/generate_changelog/configuration/#generate_changelog.configuration.Configuration.variables"><code>configuration variable</code></a>:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">variables</span><span class="p">:</span>
@@ -2090,10 +2089,9 @@
 
 
   
-      class-attribute
       instance-attribute
   " href="../../reference/api/generate_changelog/configuration/#generate_changelog.configuration.Configuration.template_dirs"><code>configured template directory</code></a>. Its contents should be similar to the following:</p>
-<div class="highlight"><pre><span></span><code><span class="x">## </span><span class="cp">{{</span> <span class="nv">version.label</span> <span class="cp">}}</span><span class="x"> (</span><span class="cp">{{</span> <span class="nv">version.date_time.strftime</span><span class="o">(</span><span class="s2">&quot;%Y-%m-%d&quot;</span><span class="o">)</span> <span class="cp">}}</span><span class="x">)</span>
+<div class="highlight"><pre><span></span><code><span class="x">## </span><span class="cp">{{</span> <span class="nv">version.label</span> <span class="cp">}}</span><span class="x"> (</span><span class="cp">{{</span> <span class="nv">version.date_time.strftime</span><span class="o">(</span><span class="s2">"%Y-%m-%d"</span><span class="o">)</span> <span class="cp">}}</span><span class="x">)</span>
 
 <span class="x">[Compare the full difference.](</span><span class="cp">{{</span> <span class="nv">repo_url</span> <span class="cp">}}</span><span class="x">/compare/</span><span class="cp">{{</span> <span class="nv">version.previous_tag</span> <span class="cp">}}</span><span class="x">...</span><span class="cp">{{</span> <span class="nv">version.tag</span> <span class="cp">}}</span><span class="x">)</span>
 </code></pre></div>
@@ -2105,7 +2103,6 @@ You will need to either manually change this or use an automated method such as 
 
 
   
-      class-attribute
       instance-attribute
   " href="../../reference/api/generate_changelog/configuration/#generate_changelog.configuration.Configuration.template_dirs"><code>configured template directory</code></a>. Its contents should include something like 
 <div class="highlight"><pre><span></span><code><span class="x">[</span><span class="cp">{{</span> <span class="nv">commit.short_sha</span> <span class="cp">}}</span><span class="x">](</span><span class="cp">{{</span> <span class="nv">repo_url</span> <span class="cp">}}</span><span class="x">/commit/</span><span class="cp">{{</span> <span class="nv">commit.sha</span> <span class="cp">}}</span><span class="x">)</span>
@@ -2113,9 +2110,9 @@ You will need to either manually change this or use an automated method such as 
 <p>For example:</p>
 <div class="highlight"><pre><span></span><code><span class="x">- </span><span class="cp">{{</span> <span class="nv">commit.summary</span> <span class="cp">}}</span><span class="x"> [</span><span class="cp">{{</span> <span class="nv">commit.short_sha</span> <span class="cp">}}</span><span class="x">](</span><span class="cp">{{</span> <span class="nv">repo_url</span> <span class="cp">}}</span><span class="x">/commit/</span><span class="cp">{{</span> <span class="nv">commit.sha</span> <span class="cp">}}</span><span class="x">)</span>
 <span class="x">  </span><span class="cp">{{</span> <span class="nv">commit.body</span><span class="o">|</span><span class="nf">indent</span><span class="o">(</span><span class="m">2</span><span class="o">,</span> <span class="nv">first</span><span class="o">=</span><span class="kp">True</span><span class="o">)</span> <span class="cp">}}</span>
-<span class="x">  </span><span class="cp">{%</span> <span class="k">for</span> <span class="nv">key</span><span class="o">,</span> <span class="nv">val</span> <span class="k">in</span> <span class="nv">commit.metadata</span><span class="o">[</span><span class="s2">&quot;trailers&quot;</span><span class="o">]</span><span class="nv">.items</span><span class="o">()</span> <span class="cp">%}</span>
+<span class="x">  </span><span class="cp">{%</span> <span class="k">for</span> <span class="nv">key</span><span class="o">,</span> <span class="nv">val</span> <span class="k">in</span> <span class="nv">commit.metadata</span><span class="o">[</span><span class="s2">"trailers"</span><span class="o">]</span><span class="nv">.items</span><span class="o">()</span> <span class="cp">%}</span>
 <span class="x">  </span><span class="cp">{%</span> <span class="k">if</span> <span class="nv">key</span> <span class="k">not</span> <span class="k">in</span> <span class="nv">VALID_AUTHOR_TOKENS</span> <span class="cp">%}</span>
-<span class="x">  **</span><span class="cp">{{</span> <span class="nv">key</span> <span class="cp">}}</span><span class="x">:** </span><span class="cp">{{</span> <span class="nv">val</span><span class="o">|</span><span class="nf">join</span><span class="o">(</span><span class="s2">&quot;, &quot;</span><span class="o">)</span> <span class="cp">}}</span>
+<span class="x">  **</span><span class="cp">{{</span> <span class="nv">key</span> <span class="cp">}}</span><span class="x">:** </span><span class="cp">{{</span> <span class="nv">val</span><span class="o">|</span><span class="nf">join</span><span class="o">(</span><span class="s2">", "</span><span class="o">)</span> <span class="cp">}}</span>
 
 <span class="x">  </span><span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span>
 <span class="cp">{%</span> <span class="k">endfor</span> <span class="cp">%}</span>
@@ -2140,14 +2137,14 @@ You will need to either manually change this or use an automated method such as 
 <span class="w">    </span><span class="nt">commit_metadata</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">save_commit_metadata</span>
 
 <span class="nt">template_dirs</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;.github/changelog_templates/&quot;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">".github/changelog_templates/"</span>
 </code></pre></div>
 <p>Then create a directory in <code>.github</code> called <code>changelog_templates</code>. Create a file named <code>commit.md.jinja</code> with contents similar to:</p>
 <div class="highlight"><pre><span></span><code><span class="x">- </span><span class="cp">{{</span> <span class="nv">commit.summary</span> <span class="cp">}}</span>
 <span class="x">  </span><span class="cp">{{</span> <span class="nv">commit.body</span><span class="o">|</span><span class="nf">indent</span><span class="o">(</span><span class="m">2</span><span class="o">,</span> <span class="nv">first</span><span class="o">=</span><span class="kp">True</span><span class="o">)</span> <span class="cp">}}</span>
-<span class="x">  </span><span class="cp">{%</span> <span class="k">for</span> <span class="nv">key</span><span class="o">,</span> <span class="nv">val</span> <span class="k">in</span> <span class="nv">commit.metadata</span><span class="o">[</span><span class="s2">&quot;trailers&quot;</span><span class="o">]</span><span class="nv">.items</span><span class="o">()</span> <span class="cp">%}</span>
+<span class="x">  </span><span class="cp">{%</span> <span class="k">for</span> <span class="nv">key</span><span class="o">,</span> <span class="nv">val</span> <span class="k">in</span> <span class="nv">commit.metadata</span><span class="o">[</span><span class="s2">"trailers"</span><span class="o">]</span><span class="nv">.items</span><span class="o">()</span> <span class="cp">%}</span>
 <span class="x">  </span><span class="cp">{%</span> <span class="k">if</span> <span class="nv">key</span> <span class="k">not</span> <span class="k">in</span> <span class="nv">VALID_AUTHOR_TOKENS</span> <span class="cp">%}</span>
-<span class="x">  **</span><span class="cp">{{</span> <span class="nv">key</span> <span class="cp">}}</span><span class="x">:** </span><span class="cp">{{</span> <span class="nv">val</span><span class="o">|</span><span class="nf">join</span><span class="o">(</span><span class="s2">&quot;, &quot;</span><span class="o">)</span> <span class="cp">}}</span>
+<span class="x">  **</span><span class="cp">{{</span> <span class="nv">key</span> <span class="cp">}}</span><span class="x">:** </span><span class="cp">{{</span> <span class="nv">val</span><span class="o">|</span><span class="nf">join</span><span class="o">(</span><span class="s2">", "</span><span class="o">)</span> <span class="cp">}}</span>
 
 <span class="x">  </span><span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span>
 <span class="cp">{%</span> <span class="k">endfor</span> <span class="cp">%}</span>
@@ -2175,7 +2172,7 @@ as you can see
 <span class="cp">{%</span> <span class="k">endfor</span> <span class="cp">%}</span><span class="x">&lt;/ul&gt;</span>
 </code></pre></div>
 <p>or:</p>
-<div class="highlight"><pre><span></span><code><span class="x">Author</span><span class="cp">{%</span> <span class="k">if</span> <span class="nv">commit.author_names</span><span class="o">|</span><span class="nf">length</span> <span class="o">&gt;</span> <span class="m">1</span> <span class="cp">%}</span><span class="x">s</span><span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span><span class="x">: </span><span class="cp">{{</span> <span class="nv">commit.author_names</span><span class="o">|</span><span class="nf">join</span><span class="o">(</span><span class="s2">&quot;, &quot;</span><span class="o">)</span> <span class="cp">}}</span>
+<div class="highlight"><pre><span></span><code><span class="x">Author</span><span class="cp">{%</span> <span class="k">if</span> <span class="nv">commit.author_names</span><span class="o">|</span><span class="nf">length</span> <span class="o">&gt;</span> <span class="m">1</span> <span class="cp">%}</span><span class="x">s</span><span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span><span class="x">: </span><span class="cp">{{</span> <span class="nv">commit.author_names</span><span class="o">|</span><span class="nf">join</span><span class="o">(</span><span class="s2">", "</span><span class="o">)</span> <span class="cp">}}</span>
 </code></pre></div>
 
 
@@ -2183,6 +2180,9 @@ as you can see
 
 
 
+
+  
+  
 
 
   <aside class="md-source-file">
@@ -2255,10 +2255,10 @@ as you can see
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.path", "navigation.indexes", "navigation.top", "content.action.edit", "content.action.view", "content.code.annotate", "content.tabs.link", "toc.integrate"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.path", "navigation.indexes", "navigation.top", "content.action.edit", "content.action.view", "content.code.annotate", "content.tabs.link", "toc.integrate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js?config=TeX-MML-AM_CHTML"></script>
       
