@@ -1,5 +1,292 @@
 # Changelog
 
+## 0.17.1 (2026-12-24)
+
+[Compare the full difference.](https://github.com/callowayproject/generate-changelog/compare/0.17.0...0.17.1)
+
+### Fixes
+
+- Fix grouping rules given as a list with a star. [3c204df](https://github.com/callowayproject/generate-changelog/commit/3c204dffce3b495946efa9b8ee35f7d03cd1b4a2)
+
+  Release rules in the configuration file are lists, and a list never equals
+  the tuple that it was compared with.
+
+  **co-authored-by:** Claude <noreply@anthropic.com>
+
+- Fix tests that need time zones missing from ubuntu-latest. [53d5931](https://github.com/callowayproject/generate-changelog/commit/53d5931f1164b110fc59697e8192a75627b96a90)
+
+- Fix docs previews publishing to the live site. [b16f035](https://github.com/callowayproject/generate-changelog/commit/b16f035c1b1af469a9b061efb66e1c94edb483c9)
+
+  The preview job ran 'mkdocs gh-deploy', which pushed the pull request's docs
+  over the live site, deleted the other previews, and failed when another run
+  had just updated gh-pages. It now only builds, and the preview action does the
+  publishing. The live docs are published without removing pr-preview/.
+
+  Both jobs wait in one queue, because the deploy action gives up after three
+  rejected pushes.
+
+  The live docs workflow now runs on master. Its branch was the literal
+  '$default-branch', so it had never run.
+
+  **co-authored-by:** Claude Opus 5.6 <noreply@anthropic.com>
+
+### Other
+
+- Apply the updated github pattern to the workflows. [7fd84a1](https://github.com/callowayproject/generate-changelog/commit/7fd84a199195c8824aa5d4ca2625611db43e39e2)
+
+  - Test every pull request, and end in one 'Tests passed' job that can be the
+    required check.
+  - Let the version preview write its comment on Dependabot pull requests.
+  - Bump the version when master is pushed to, so that merged fork pull requests
+    release too. Push the bump with the release App's token, and ignore pushes by
+    bots.
+  - Start the build as a separate run of the new tag. The tag was never passed on
+    before, and PyPI rejects attestations made in a called workflow.
+  - Take the release notes from the new tag.
+  - Update the actions. build-and-inspect-python-package v2 rejects the metadata
+    that hatchling now writes.
+
+  Kept from this repo: it runs its own action, publishes a container, attests the
+  build and reports coverage.
+
+  **co-authored-by:** Claude Opus 5.6 <noreply@anthropic.com>
+
+- Drop Python 3.9. [b63a9f0](https://github.com/callowayproject/generate-changelog/commit/b63a9f0cb433031d42738abb8b6db0aa5300dd59)
+
+  ubuntu-latest no longer provides it, and it is past its end of life. The
+  lockfile only loses the versions that were kept for 3.9. Add 3.14, which
+  passes the tests.
+
+  **co-authored-by:** Claude Opus 5.6 <noreply@anthropic.com>
+
+- Call the shared review workflow from main. [580bf85](https://github.com/callowayproject/generate-changelog/commit/580bf85504e6644e97ad44512d284f75500898f6)
+
+  **co-authored-by:** Claude Opus 5.6 <noreply@anthropic.com>
+
+- Test: a push with a linked issue. [9e9afb7](https://github.com/callowayproject/generate-changelog/commit/9e9afb7129df2ecadcb2edfe6a0b5bcc012b16e9)
+
+- Test: a push whose review is superseded. [44134b8](https://github.com/callowayproject/generate-changelog/commit/44134b8d3120cb9e4f6c308a8691ea811ee3d964)
+
+- Review pull requests with the shared workflow. [1bbc2fb](https://github.com/callowayproject/generate-changelog/commit/1bbc2fbb38c54acfa5752f229d96157f25e5c0c8)
+
+  **co-authored-by:** Claude Opus 5.6 <noreply@anthropic.com>
+
+- Bump actions/attest-build-provenance from 3 to 4. [459de16](https://github.com/callowayproject/generate-changelog/commit/459de16dcf0cd7a30a7d570ac07ea971fb909dc7)
+
+  Bumps [actions/attest-build-provenance](https://github.com/actions/attest-build-provenance) from 3 to 4.
+
+  - [Release notes](https://github.com/actions/attest-build-provenance/releases)
+  - [Changelog](https://github.com/actions/attest-build-provenance/blob/main/RELEASE.md)
+  - [Commits](https://github.com/actions/attest-build-provenance/compare/v3...v4)
+
+  ______________________________________________________________________
+
+  **updated-dependencies:** - dependency-name: actions/attest-build-provenance
+  dependency-version: '4'
+  dependency-type: direct:production
+  update-type: version-update:semver-major
+
+  **signed-off-by:** dependabot[bot] <support@github.com>
+
+- Bump actions/checkout from 5 to 6. [3a4dab8](https://github.com/callowayproject/generate-changelog/commit/3a4dab8404f2515f783d219534c6a1a21916c2c6)
+
+  Bumps [actions/checkout](https://github.com/actions/checkout) from 5 to 6.
+
+  - [Release notes](https://github.com/actions/checkout/releases)
+  - [Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)
+  - [Commits](https://github.com/actions/checkout/compare/v5...v6)
+
+  ______________________________________________________________________
+
+  **updated-dependencies:** - dependency-name: actions/checkout
+  dependency-version: '6'
+  dependency-type: direct:production
+  update-type: version-update:semver-major
+
+  **signed-off-by:** dependabot[bot] <support@github.com>
+
+- Bump docker/login-action from 3 to 4. [25a34ee](https://github.com/callowayproject/generate-changelog/commit/25a34ee8996d5a06bf146951398f012553b20a67)
+
+  Bumps [docker/login-action](https://github.com/docker/login-action) from 3 to 4.
+
+  - [Release notes](https://github.com/docker/login-action/releases)
+  - [Commits](https://github.com/docker/login-action/compare/v3...v4)
+
+  ______________________________________________________________________
+
+  **updated-dependencies:** - dependency-name: docker/login-action
+  dependency-version: '4'
+  dependency-type: direct:production
+  update-type: version-update:semver-major
+
+  **signed-off-by:** dependabot[bot] <support@github.com>
+
+- Bump docker/metadata-action from 5 to 6. [e761be0](https://github.com/callowayproject/generate-changelog/commit/e761be0258d5a75ce4676b6f5111d2def998d094)
+
+  Bumps [docker/metadata-action](https://github.com/docker/metadata-action) from 5 to 6.
+
+  - [Release notes](https://github.com/docker/metadata-action/releases)
+  - [Commits](https://github.com/docker/metadata-action/compare/v5...v6)
+
+  ______________________________________________________________________
+
+  **updated-dependencies:** - dependency-name: docker/metadata-action
+  dependency-version: '6'
+  dependency-type: direct:production
+  update-type: version-update:semver-major
+
+  **signed-off-by:** dependabot[bot] <support@github.com>
+
+- Bump docker/build-push-action from 6 to 7. [0da6a88](https://github.com/callowayproject/generate-changelog/commit/0da6a8829758af8a7d4c66255bc04b84cb589121)
+
+  Bumps [docker/build-push-action](https://github.com/docker/build-push-action) from 6 to 7.
+
+  - [Release notes](https://github.com/docker/build-push-action/releases)
+  - [Commits](https://github.com/docker/build-push-action/compare/v6...v7)
+
+  ______________________________________________________________________
+
+  **updated-dependencies:** - dependency-name: docker/build-push-action
+  dependency-version: '7'
+  dependency-type: direct:production
+  update-type: version-update:semver-major
+
+  **signed-off-by:** dependabot[bot] <support@github.com>
+
+- Bump pygments from 2.19.2 to 2.20.0. [9651b3d](https://github.com/callowayproject/generate-changelog/commit/9651b3deb99095b1ab375b40e903e75b5253a604)
+
+  Bumps [pygments](https://github.com/pygments/pygments) from 2.19.2 to 2.20.0.
+
+  - [Release notes](https://github.com/pygments/pygments/releases)
+  - [Changelog](https://github.com/pygments/pygments/blob/master/CHANGES)
+  - [Commits](https://github.com/pygments/pygments/compare/2.19.2...2.20.0)
+
+  ______________________________________________________________________
+
+  **updated-dependencies:** - dependency-name: pygments
+  dependency-version: 2.20.0
+  dependency-type: indirect
+
+  **signed-off-by:** dependabot[bot] <support@github.com>
+
+- Bump pillow from 11.3.0 to 12.2.0. [58f02de](https://github.com/callowayproject/generate-changelog/commit/58f02de589d4a9b026ee9156d7b26065c61e9f46)
+
+  Bumps [pillow](https://github.com/python-pillow/Pillow) from 11.3.0 to 12.2.0.
+
+  - [Release notes](https://github.com/python-pillow/Pillow/releases)
+  - [Changelog](https://github.com/python-pillow/Pillow/blob/main/CHANGES.rst)
+  - [Commits](https://github.com/python-pillow/Pillow/compare/11.3.0...12.2.0)
+
+  ______________________________________________________________________
+
+  **updated-dependencies:** - dependency-name: pillow
+  dependency-version: 12.2.0
+  dependency-type: indirect
+
+  **signed-off-by:** dependabot[bot] <support@github.com>
+
+- Bump python-dotenv from 1.2.1 to 1.2.2. [96718ec](https://github.com/callowayproject/generate-changelog/commit/96718ec470f41bc6863557f14bbebf1a1542a262)
+
+  Bumps [python-dotenv](https://github.com/theskumar/python-dotenv) from 1.2.1 to 1.2.2.
+
+  - [Release notes](https://github.com/theskumar/python-dotenv/releases)
+  - [Changelog](https://github.com/theskumar/python-dotenv/blob/main/CHANGELOG.md)
+  - [Commits](https://github.com/theskumar/python-dotenv/compare/v1.2.1...v1.2.2)
+
+  ______________________________________________________________________
+
+  **updated-dependencies:** - dependency-name: python-dotenv
+  dependency-version: 1.2.2
+  dependency-type: indirect
+
+  **signed-off-by:** dependabot[bot] <support@github.com>
+
+- Bump gitpython from 3.1.46 to 3.1.50. [76eede8](https://github.com/callowayproject/generate-changelog/commit/76eede872e69694ba8ee1160683c978490cfd662)
+
+  Bumps [gitpython](https://github.com/gitpython-developers/GitPython) from 3.1.46 to 3.1.50.
+
+  - [Release notes](https://github.com/gitpython-developers/GitPython/releases)
+  - [Changelog](https://github.com/gitpython-developers/GitPython/blob/main/CHANGES)
+  - [Commits](https://github.com/gitpython-developers/GitPython/compare/3.1.46...3.1.50)
+
+  ______________________________________________________________________
+
+  **updated-dependencies:** - dependency-name: gitpython
+  dependency-version: 3.1.50
+  dependency-type: direct:production
+
+  **signed-off-by:** dependabot[bot] <support@github.com>
+
+- Bump pymdown-extensions from 10.21 to 10.21.3. [52eef84](https://github.com/callowayproject/generate-changelog/commit/52eef84a892d14fa60aa848e4b511a5b64cfaec3)
+
+  Bumps [pymdown-extensions](https://github.com/facelessuser/pymdown-extensions) from 10.21 to 10.21.3.
+
+  - [Release notes](https://github.com/facelessuser/pymdown-extensions/releases)
+  - [Commits](https://github.com/facelessuser/pymdown-extensions/compare/10.21...10.21.3)
+
+  ______________________________________________________________________
+
+  **updated-dependencies:** - dependency-name: pymdown-extensions
+  dependency-version: 10.21.3
+  dependency-type: indirect
+
+  **signed-off-by:** dependabot[bot] <support@github.com>
+
+- Bump idna from 3.11 to 3.15. [1d01223](https://github.com/callowayproject/generate-changelog/commit/1d0122336bdb50a8415af404bd7d4535a842b97f)
+
+  Bumps [idna](https://github.com/kjd/idna) from 3.11 to 3.15.
+
+  - [Release notes](https://github.com/kjd/idna/releases)
+  - [Changelog](https://github.com/kjd/idna/blob/master/HISTORY.md)
+  - [Commits](https://github.com/kjd/idna/compare/v3.11...v3.15)
+
+  ______________________________________________________________________
+
+  **updated-dependencies:** - dependency-name: idna
+  dependency-version: '3.15'
+  dependency-type: indirect
+
+  **signed-off-by:** dependabot[bot] <support@github.com>
+
+- Bump pyjwt from 2.12.1 to 2.13.0. [b6b4ab6](https://github.com/callowayproject/generate-changelog/commit/b6b4ab605b5771c569c8f55a1417d53cc9a58de7)
+
+  Bumps [pyjwt](https://github.com/jpadilla/pyjwt) from 2.12.1 to 2.13.0.
+
+  - [Release notes](https://github.com/jpadilla/pyjwt/releases)
+  - [Changelog](https://github.com/jpadilla/pyjwt/blob/master/CHANGELOG.rst)
+  - [Commits](https://github.com/jpadilla/pyjwt/compare/2.12.1...2.13.0)
+
+  ______________________________________________________________________
+
+  **updated-dependencies:** - dependency-name: pyjwt
+  dependency-version: 2.13.0
+  dependency-type: indirect
+
+  **signed-off-by:** dependabot[bot] <support@github.com>
+
+- Bump cryptography from 46.0.6 to 48.0.1. [5b4e694](https://github.com/callowayproject/generate-changelog/commit/5b4e69419edabf408b04c2df66258bb5cff56f37)
+
+  Bumps [cryptography](https://github.com/pyca/cryptography) from 46.0.6 to 48.0.1.
+
+  - [Changelog](https://github.com/pyca/cryptography/blob/main/CHANGELOG.rst)
+  - [Commits](https://github.com/pyca/cryptography/compare/46.0.6...48.0.1)
+
+  ______________________________________________________________________
+
+  **updated-dependencies:** - dependency-name: cryptography
+  dependency-version: 48.0.1
+  dependency-type: indirect
+
+  **signed-off-by:** dependabot[bot] <support@github.com>
+
+- [pre-commit.ci] pre-commit autoupdate. [e72fb17](https://github.com/callowayproject/generate-changelog/commit/e72fb17a3193d3f7d1971ec180ce27518a1c6df9)
+
+  **updates:** - [github.com/astral-sh/ruff-pre-commit: v0.15.7 → v0.17.5](https://github.com/astral-sh/ruff-pre-commit/compare/v0.15.7...v0.17.5)
+
+### Updates
+
+- Update `bump-version.yaml` to set `build_package=true` for specific release conditions. [77b3ae6](https://github.com/callowayproject/generate-changelog/commit/77b3ae6a71e745da623733c2e906339d7e9ebd86)
+
 ## 0.17.0 (2026-03-26)
 
 [Compare the full difference.](https://github.com/callowayproject/generate-changelog/compare/0.16.0...0.17.0)
