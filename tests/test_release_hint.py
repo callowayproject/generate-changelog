@@ -118,6 +118,8 @@ class TestReleaseRule:
                 ("foo", "*"),
                 id="tuple with star matches tuple 2",
             ),
+            param(("foo", "bar"), ["foo", "bar"], id="list matches tuple exactly"),
+            param(("foo", "bar"), ["foo", "*"], id="list with star matches tuple"),
         ],
     )
     def test_returns_match_result_if_matches_grouping(self, commit_grouping: tuple, rule_grouping: tuple):
