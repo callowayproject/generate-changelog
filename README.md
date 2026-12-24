@@ -46,7 +46,7 @@ The primary goal of this tool was to provide the benefits of [conventional commi
 
 ## Requirements
 
-Python 3.9 or higher.
+Python 3.10 or higher.
 
 ## Installation
 
