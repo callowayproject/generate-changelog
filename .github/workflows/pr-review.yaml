@@ -2,6 +2,9 @@ name: Review
 
 on:
   pull_request:
+  # For forks. It has the secrets, so never check out or run the pull request's code in this workflow.
+  pull_request_target:
+    types: [labeled]
 
 jobs:
   review:
