@@ -113,7 +113,7 @@ class ReleaseRule:
             return tuple(self.grouping) == commit.grouping
 
         split_index = self.grouping.index("*")
-        prefix = self.grouping[:split_index]
+        prefix = tuple(self.grouping[:split_index])
         return prefix == commit.grouping[: len(prefix)]
 
     def matches_path(self, commit: CommitContext) -> bool:
