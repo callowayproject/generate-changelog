@@ -16,10 +16,11 @@ jobs:
       packages: write
       id-token: write
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         name: Checkout the repository
         with:
           fetch-depth: 0
+          ref: ${{ inputs.ref }}
 
       - name: Setup Git
         uses: fregante/setup-git-user@v2
@@ -30,13 +31,13 @@ jobs:
           target-version: ${{ inputs.ref }}
 
       - name: Download packages built by build-and-inspect-python-package
-        uses: actions/download-artifact@v6
+        uses: actions/download-artifact@v8
         with:
           name: Packages
           path: dist
 
       - name: Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: dist/*
           tag_name: ${{ inputs.ref }}
