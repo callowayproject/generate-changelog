@@ -8,12 +8,17 @@ on:
       - synchronize
       - closed
 
-concurrency: preview-${{ github.ref }}
+# Not github.ref: once a pull request is merged, that is the default branch.
+concurrency: preview-${{ github.event.number }}
 
 jobs:
   publish-docs:
 
     runs-on: ubuntu-latest
+    # Every job that pushes to gh-pages takes turns. `queue: max` keeps all the waiting jobs, not only the newest.
+    concurrency:
+      group: gh-pages
+      queue: max
     permissions:
       contents: write
       pull-requests: write
@@ -35,16 +40,13 @@ jobs:
       with:
         python-version: "3.12"
 
-    - name: Set up Git
-      uses: fregante/setup-git-user@v2
-
     - name: Install dependencies
       run: uv sync --group docs
 
-    - name: Build and publish docs
-      run: uv run mkdocs gh-deploy --strict
+    - name: Build docs
+      run: uv run mkdocs build --strict
 
-    - name: Build and publish docs preview
+    - name: Publish docs preview
       uses: rossjrw/pr-preview-action@v1
       with:
         source-dir: ./site/
