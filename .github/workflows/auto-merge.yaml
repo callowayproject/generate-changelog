@@ -1,9 +1,8 @@
 name: Auto-merge
 
-# These events run this file from the default branch, with a token that can write. So never check out
-# or run a pull request's code here.
+# The token can write, so never check out or run a pull request's code here.
 on:
-  pull_request_target:
+  pull_request:
   status:  # pre-commit.ci reports its result as a commit status.
   workflow_run:
     workflows: [Test]
