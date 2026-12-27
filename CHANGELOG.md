@@ -1,5 +1,76 @@
 # Changelog
 
+## 0.17.2 (2026-12-27)
+
+[Compare the full difference.](https://github.com/callowayproject/generate-changelog/compare/0.17.1...0.17.2)
+
+### Fixes
+
+- Fix bash action crashing when given args or kwargs. [216dfe9](https://github.com/callowayproject/generate-changelog/commit/216dfe96037c0477bafe12204a42f21965c539d7)
+
+  Action.run treats args/kwargs as factory arguments, but bash is a plain
+  function, so it ran immediately and its string output was then called.
+  bash now provides a configure factory that the pipeline uses.
+
+- Fix action examples found in review. [4528444](https://github.com/callowayproject/generate-changelog/commit/45284442bf1cec181707495771cc43a15c3c58b4)
+
+- Fix docs content after the VitePress conversion. [b700d2c](https://github.com/callowayproject/generate-changelog/commit/b700d2c6274d3ba600c94b94b300398063e8b2fa)
+
+  Closes #120
+
+### Other
+
+- Bump codecov/codecov-action from 5 to 7. [61565a9](https://github.com/callowayproject/generate-changelog/commit/61565a94dd34f1df4994ccf97216b5a13ca61dcc)
+
+  Bumps [codecov/codecov-action](https://github.com/codecov/codecov-action) from 5 to 7.
+
+  - [Release notes](https://github.com/codecov/codecov-action/releases)
+  - [Changelog](https://github.com/codecov/codecov-action/blob/main/CHANGELOG.md)
+  - [Commits](https://github.com/codecov/codecov-action/compare/v5...v7)
+
+  ______________________________________________________________________
+
+  **updated-dependencies:** - dependency-name: codecov/codecov-action
+  dependency-version: '7'
+  dependency-type: direct:production
+  update-type: version-update:semver-major
+
+  **signed-off-by:** dependabot[bot] <support@github.com>
+
+- Convert the docs site to VitePress. [b99d074](https://github.com/callowayproject/generate-changelog/commit/b99d074af8eed57c20fc01c8cffd90fe4f55b20c)
+
+  Replace MkDocs with VitePress, following bump-my-version. A script generates
+  the CLI and API reference pages, and one workflow calls the shared VitePress
+  publishing workflow.
+
+  Also convert the leftover MyST markup, which MkDocs showed as text.
+
+  Closes #118
+
+  **co-authored-by:** Claude <noreply@anthropic.com>
+
+- Call the shared release workflows from the build. [54baf5b](https://github.com/callowayproject/generate-changelog/commit/54baf5b746fa48eb8a5a0ed0e949b0383763cae4)
+
+- Set up the shared GitHub workflows. [b66c05a](https://github.com/callowayproject/generate-changelog/commit/b66c05ad49818b979308643956962f9ee72b756c)
+
+- Set up the shared GitHub workflows. [b7b4d0f](https://github.com/callowayproject/generate-changelog/commit/b7b4d0f4d6c604f87ea12fbca0a9ca9b9e101d67)
+
+- Stop releases from upgrading dependencies. [0973d6a](https://github.com/callowayproject/generate-changelog/commit/0973d6a9c90a5c4a4658a44329e8d35fc5c6bd01)
+
+- Start auto-merge from an event GitHub allows. [b2b3280](https://github.com/callowayproject/generate-changelog/commit/b2b32804140cab6f61aa596181143b67e56cdc29)
+
+- Call the shared auto-merge workflow. [41475b9](https://github.com/callowayproject/generate-changelog/commit/41475b96ba63a81b0c47fb9263a44af510915b0a)
+
+  Merge Dependabot's patch and minor updates, and pre-commit.ci's updates that pass their checks, without a release.
+
+  **co-authored-by:** Claude Opus 5.6 <noreply@anthropic.com>
+
+- Review a fork's pull request when a maintainer labels it. [8518503](https://github.com/callowayproject/generate-changelog/commit/8518503aa4746f779289df039117520d2b7dcbd7)
+
+  Run the shared review workflow when a label is added too, which is how a maintainer requests the review of a fork's pull request.
+
+  **co-authored-by:** Claude Opus 5.6 <noreply@anthropic.com>
+
 ## 0.17.1 (2026-12-24)
 
 [Compare the full difference.](https://github.com/callowayproject/generate-changelog/compare/0.17.0...0.17.1)
