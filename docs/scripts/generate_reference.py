@@ -149,8 +149,10 @@ def _render_member(obj: griffe.Object, level: int) -> str:
 
 
 def _is_public(member: griffe.Object | griffe.Alias) -> bool:
-    """Whether a module member is a documented-by-default public object (not private, imported, or a submodule)."""
-    return not member.name.startswith("_") and not member.is_alias and not member.is_module
+    """Whether a module member belongs on the page: public, defined here, and documented if it is a variable."""
+    if member.name.startswith("_") or member.is_alias or member.is_module:
+        return False
+    return bool(member.docstring) or not member.is_attribute
 
 
 def _render_module(mod: griffe.Module) -> str:

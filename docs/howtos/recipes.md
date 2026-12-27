@@ -66,7 +66,7 @@ Add the link to your repository as a [`configuration variable`](/reference/api/c
 
 ```yaml
 variables:
-  repo_url: https://github.com/coordt/generate-changelog
+  repo_url: https://github.com/callowayproject/generate-changelog
 ```
 
 Then create a `version_heading.md.jinja` file in `.github/changelog_templates/` or other [`configured template directory`](/reference/api/configuration/#generate-changelog-configuration-configuration-template-dirs). Its contents should be similar to the following:
@@ -80,7 +80,7 @@ Then create a `version_heading.md.jinja` file in `.github/changelog_templates/` 
 ::: info
 If you use this pattern and generate the changelog before tagging the commit, the `version.tag` will always be `HEAD`.
 
-You will need to either manually change this or use an automated method such as [bump2version](https://github.com/c4urself/bump2version). [See below for more information.](#incremental-changelog-with-bump2version)
+You will need to either manually change this or use an automated method such as [bump-my-version](https://github.com/callowayproject/bump-my-version). [See below for more information.](#incremental-changelog-with-bump-my-version)
 :::
 
 For showing a specific commit link, create a `commit.md.jinja` file in `.github/changelog_templates/` or other [`configured template directory`](/reference/api/configuration/#generate-changelog-configuration-configuration-template-dirs). Its contents should include something like 
@@ -101,25 +101,33 @@ For example:
 {% endfor %}
 ```
 
-## Incremental changelog with bump2version
+## Incremental changelog with bump-my-version
 
-You can generate the incremental changelog just before using [bump2version](https://github.com/c4urself/bump2version) to bump the version of your project.
+You can generate the incremental changelog just before using [bump-my-version](https://github.com/callowayproject/bump-my-version) to bump the version of your project.
 
 First, follow the steps for configuring generate-changelog for [incremental change logs](#incremental-change-logs).
 
-Then configure bump2version to modify the CHANGELOG.md file:
+Then configure bump-my-version in your `pyproject.toml` to modify the `CHANGELOG.md` file:
 
-```ini
-[bumpversion:file(version heading):CHANGELOG.md]
-search = Unreleased
+```toml
+[tool.bumpversion]
+current_version = "1.0.0"
+commit = true
+tag = true
+tag_name = "{new_version}"  # the default, "v{new_version}", does not match `tag_pattern`
+
+[[tool.bumpversion.files]]
+filename = "CHANGELOG.md"
+search = "Unreleased"
 ```
 
 If you are including links to [version diffs](#providing-links-to-commits-and-version-diffs), also add:
 
-```ini
-[bumpversion:file(diff link):CHANGELOG.md]
-search = {current_version}...HEAD
-replace = {current_version}...{new_version}
+```toml
+[[tool.bumpversion.files]]
+filename = "CHANGELOG.md"
+search = "{current_version}...HEAD"
+replace = "{current_version}...{new_version}"
 ```
 
 ## Parsing commit trailers

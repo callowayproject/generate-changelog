@@ -22,7 +22,7 @@ A simple action is a function that accepts an argument and returns a value. Typi
 
 A configurable action is a class whose instances are callable. You can pass positional or keyword arguments to the class. The __init__ method will store the arguments for use when the instance is called.
 
-The postional and keyword argument values can be:
+The positional and keyword argument values can be:
 
 - Scalar values
 - Template strings
@@ -51,3 +51,25 @@ Set the value of an argument to `save_commit_metadata` or `save_version_metadata
 Pipelines are a list of one or more actions. The pipeline may be started with a string, which is passed as an argument to the first action in the pipeline.
 
 ### Context
+
+Each pipeline keeps a context. String values in `args` and `kwargs` are rendered as Jinja templates against it. The context contains:
+
+- The result of every previous action, named by its `id`, or `result_<x>` if it has no `id`.
+- In the `starting_tag_pipeline` and `output_pipeline`, your [`variables`](../../howtos/configuration.md#configuration-variables).
+
+This pipeline reuses the result of its first action in its third:
+
+```yaml
+output_pipeline:
+  - action: ReadFile
+    id: header
+    kwargs:
+      filename: header.md
+  - action: ReadFile
+    kwargs:
+      filename: CHANGELOG.md
+  - action: PrefixString
+    kwargs:
+      prefix: "{{ header }}"
+  - action: stdout
+```

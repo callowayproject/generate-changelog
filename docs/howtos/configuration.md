@@ -262,14 +262,21 @@ The default uses categories of `New` for commits that add new things; `Updates` 
 **Default:**
 
 ```yaml
-section_patterns:
-  New:
-  - (?i)^(?:new|add)[^\n]*$
-  Updates:
-  - (?i)^(?:update|change|rename|remove|delete|improve|refactor|chg)[^\n]*$
-  Fixes:
-  - (?i)^(?:fix)[^\n]*$
-  Other: null
+commit_classifiers:
+  - action: SummaryRegexMatch
+    category: New
+    kwargs:
+      pattern: (?i)^(?:new|add)[^\n]*$
+  - action: SummaryRegexMatch
+    category: Updates
+    kwargs:
+      pattern: (?i)^(?:update|change|rename|remove|delete|improve|refactor|chg|modif)[^\n]*$
+  - action: SummaryRegexMatch
+    category: Fixes
+    kwargs:
+      pattern: (?i)^(?:fix)[^\n]*$
+  - action:  # matches every commit
+    category: Other
 ```
 
 ### valid_author_tokens {#configuration-valid-author-tokens}

@@ -97,6 +97,6 @@ This template is rendered for each commit.
 
 ## footer.md.jinja
 
-The default footer templaate is blank. You can override this to add your own information.
+The default footer template is blank. You can override this to add your own information.
 
 <<< @/../generate_changelog/templates/footer.md.jinja{jinja} [footer.md.jinja]

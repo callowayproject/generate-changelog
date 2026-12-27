@@ -8,18 +8,18 @@ You can use this release hint as input to your release tooling.
 
 ## Methods of generating the hint
 
-Adding the `--output` option to the command allows you to specify `hint` or `all`. `hint` will return the release hint after updating the change log. `all` will return a JSON object with a `release_hint` key after updating the change log.
+Adding the `--output` option to the command allows you to specify `release-hint` or `all`. `release-hint` will return the release hint after updating the change log. `all` will return a JSON object with a `release_hint` key after updating the change log.
 
-If you only want the hint, add the `--skip-output-pipeline` option to `--output hint`.
+If you only want the hint, add the `--skip-output-pipeline` option to `--output release-hint`.
 
 ```console
-$ generate-changelog --output hint --skip-output-pipeline
+$ generate-changelog --output release-hint --skip-output-pipeline
 patch
 ```
 
 ## Release rules
 
-There are five parts to a release rule: `match_result`, `no_match_result`, `grouping`, `path`, and `branch`. Only `match_result` is required, but without a `grouping`, `path`, or `branch` value, the rule is ignored. `no_match_result` defaults to `no-release`.
+There are five parts to a [release rule](/reference/api/release_hint/#generate-changelog-release-hint-releaserule): `match_result`, `no_match_result`, `grouping`, `path`, and `branch`. Only `match_result` is required, but without a `grouping`, `path`, or `branch` value, the rule is ignored. `no_match_result` defaults to `no-release`.
 
 ### Match result
 
@@ -33,7 +33,7 @@ This is the hint returned if any of the `grouping`, `path`, or `branch` evaluati
 
 The [`CommitContext.grouping`](/reference/api/context/#generate-changelog-context-commitcontext-grouping) attribute is always a `tuple` with one or more string values.
 
-The value of `ReleaseHint.grouping` will match the [`CommitContext.grouping`](/reference/api/context/#generate-changelog-context-commitcontext-grouping) differently depending on its value:
+The value of `ReleaseRule.grouping` will match the [`CommitContext.grouping`](/reference/api/context/#generate-changelog-context-commitcontext-grouping) differently depending on its value:
 
 :string value: 
   The value is in the [`CommitContext.grouping`](/reference/api/context/#generate-changelog-context-commitcontext-grouping). For example: `"New"` would match both `("Features", "New", )` and `("New", )`.
@@ -46,15 +46,15 @@ The value of `ReleaseHint.grouping` will match the [`CommitContext.grouping`](/r
 
 **None:**
 
-It will return a match and rely on the `ReleaseHint.path` to match or not. This is saying "I don't care about the grouping I only care about the path."
+It will return a match and rely on the `ReleaseRule.path` to match or not. This is saying "I don't care about the grouping I only care about the path."
 
 ### Path
 
-The [`CommitContext.files`](/reference/api/context/#generate-changelog-context-commitcontext-files) attribute is a `set` of paths relative to the repository root. The `ReleaseHint.path` uses [globbing patterns](https://www.malikbrowne.com/blog/a-beginners-guide-glob-patterns) to match against [`CommitContext.files`](/reference/api/context/#generate-changelog-context-commitcontext-files).
+The [`CommitContext.files`](/reference/api/context/#generate-changelog-context-commitcontext-files) attribute is a `set` of paths relative to the repository root. The `ReleaseRule.path` uses [globbing patterns](https://www.malikbrowne.com/blog/a-beginners-guide-glob-patterns) to match against [`CommitContext.files`](/reference/api/context/#generate-changelog-context-commitcontext-files).
 
 ### Branch
 
-The `ReleaseHint.branch` is a regular expression matched against the current branch. You can limit some release types to your primary branch, and others to non-primary branches.
+The `ReleaseRule.branch` is a regular expression matched against the current branch. You can limit some release types to your primary branch, and others to non-primary branches.
 
 ## Examples
 

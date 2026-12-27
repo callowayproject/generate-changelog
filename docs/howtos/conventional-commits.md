@@ -26,7 +26,7 @@ Set the [`commit_classifiers`](configuration.md#configuration-commit-classifiers
 <!--@include: ../../tests/fixtures/conventional-commit.yaml{33,53}-->
 ```
 
-The commit is classsified by the first rule that matches. So the rules in this example are:
+The commit is classified by the first rule that matches. So the rules in this example are:
 
 1. "Breaking Changes" if the commit's metadata includes `has_breaking_change` and it is `True`
 2. "New Features" if the commit's metadata includes `commit_type` and it is `feat`
