@@ -13,7 +13,7 @@ Use `bash` without `args` or `kwargs`: the pipeline's input is the script.
 
 ### Example
 
-A pipeline starts with an empty input, so an earlier action has to produce the script. This reads it from a file:
+The `starting_tag_pipeline` starts with an empty input, so an earlier action has to produce the script. This reads it from a file:
 
 ```yaml
 starting_tag_pipeline:
@@ -21,4 +21,10 @@ starting_tag_pipeline:
     kwargs:
       filename: latest-tag.sh
   - action: bash
+```
+
+The output is returned as is, including any trailing newline. Here the result must be exactly a tag name, so write it without one. `latest-tag.sh` could contain:
+
+```bash
+printf %s "$(git describe --tags --abbrev=0)"
 ```

@@ -71,7 +71,7 @@ Return the position where a regular expression first matches the input. It retur
 
 ## PrefixLines
 
-Add a prefix to every line of the input. Trailing spaces are removed from each line.
+Add a prefix to every line of the input. Trailing spaces are removed from each line, and the result ends with a newline.
 
 ### Arguments
 

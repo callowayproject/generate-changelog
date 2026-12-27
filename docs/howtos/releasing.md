@@ -23,7 +23,7 @@ $ generate-changelog --skip-output-pipeline --output release-hint
 patch
 ```
 
-The hint is a suggestion. If it is `no-release`, your rules found nothing worth releasing.
+The hint is a suggestion. If it is `no-release`, your rules found nothing worth releasing. With the default rules, branches other than `main` and `master` get `dev`, so release from your main branch.
 
 ## Release
 
