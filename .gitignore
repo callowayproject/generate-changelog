@@ -129,8 +129,13 @@ venv.bak/
 # Rope project settings
 .ropeproject
 
-# mkdocs documentation
-/site
+# VitePress docs
+docs/node_modules/
+docs/.vitepress/dist/
+docs/.vitepress/cache/
+docs/.vitepress/api-sidebar.json
+docs/reference/api/
+docs/reference/cli.md
 
 # mypy
 .mypy_cache/

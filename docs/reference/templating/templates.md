@@ -2,35 +2,29 @@
 
 The changelog is generated with over-ridable [Jinja templates](https://jinja.palletsprojects.com/en/3.1.x/). You don't have to override all the templates, simply the ones you want to.
 
-You can configure where `generate-changelog` looks for [`custom templates`][generate_changelog.configuration.Configuration.template_dirs].
+You can configure where `generate-changelog` looks for [`custom templates`](/reference/api/configuration/#generate-changelog-configuration-configuration-template-dirs).
 
 The core of the changelog is the commit. The rest is just a grouping of the commits in a desired method.
 
 ## base.md.jinja
 
-The base template is rendered when generating the changelog from scratch. Incremental generations will only use the [heading](#headingmdjinja) and [versions](#versionsmdjinja) templates.
+The base template is rendered when generating the changelog from scratch. Incremental generations will only use the [heading](#heading-md-jinja) and [versions](#versions-md-jinja) templates.
 
-```jinja title="base.md.jinja"
---8<-- "generate_changelog/templates/base.md.jinja"
-```
+<<< @/../generate_changelog/templates/base.md.jinja{jinja} [base.md.jinja]
 
 ## heading.md.jinja
 
 The heading template is rendered for the title of the changelog.
 
-```jinja title="heading.md.jinja"
---8<-- "generate_changelog/templates/heading.md.jinja"
-```
+<<< @/../generate_changelog/templates/heading.md.jinja{jinja} [heading.md.jinja]
 
 ## versions.md.jinja
 
-```jinja title="versions.md.jinja"
---8<-- "generate_changelog/templates/versions.md.jinja"
-```
+<<< @/../generate_changelog/templates/versions.md.jinja{jinja} [versions.md.jinja]
 
 To understand how this template works, understanding how the commits are processed and grouped will help.
 
-The commits are enriched with metadata and sorted by the version and grouping values. In this table you can see the commit version and the values of the [`group_by`][generate_changelog.configuration.Configuration.group_by] configuration, sorted. 
+The commits are enriched with metadata and sorted by the version and grouping values. In this table you can see the commit version and the values of the [`group_by`](/reference/api/configuration/#generate-changelog-configuration-configuration-group-by) configuration, sorted. 
 
 | version | committer, metadata.category | Commit   |
 |:--------|:-----------------------------|:---------|
@@ -59,11 +53,11 @@ simplified_version_context = {
         ("Charly", "Changes"): ["commit6"],
         ("Charly", "Fixes"): ["commit9"],
         ("Charly", "New"): ["commit3"],
-    }
+    },
 }
 ```
 
-The template looks for changes in the grouping values and renders [section headings](#section_headingmdjinja) for the new value. The result is something like:
+The template looks for changes in the grouping values and renders [section headings](#section-heading-md-jinja) for the new value. The result is something like:
 
 ```markdown
 ## 1.0.1 (2022-01-01)
@@ -87,30 +81,22 @@ The template looks for changes in the grouping values and renders [section headi
 
 The version heading template is rendered for the title of each tagged version.
 
-```jinja title="version_heading.md.jinja"
---8<-- "generate_changelog/templates/version_heading.md.jinja"
-```
+<<< @/../generate_changelog/templates/version_heading.md.jinja{jinja} [version_heading.md.jinja]
 
 ## section_heading.md.jinja
 
 The section heading template is rendered for the value changes in the grouping. The heading level is adjusted based on the `level` parameter set in the `version_heading.md.jinja` template.
 
-```jinja title="section_heading.md.jinja"
---8<-- "generate_changelog/templates/section_heading.md.jinja"
-```
+<<< @/../generate_changelog/templates/section_heading.md.jinja{jinja} [section_heading.md.jinja]
 
 ## commit.md.jinja
 
 This template is rendered for each commit.
 
-```jinja title="commit.md.jinja"
---8<-- "generate_changelog/templates/commit.md.jinja"
-```
+<<< @/../generate_changelog/templates/commit.md.jinja{jinja} [commit.md.jinja]
 
 ## footer.md.jinja
 
 The default footer templaate is blank. You can override this to add your own information.
 
-```jinja title="footer.md.jinja"
---8<-- "generate_changelog/templates/footer.md.jinja"
-```
+<<< @/../generate_changelog/templates/footer.md.jinja{jinja} [footer.md.jinja]
