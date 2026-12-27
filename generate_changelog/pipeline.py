@@ -127,7 +127,9 @@ class Action:
 
         # passed in arguments or keyword arguments indicate we must instantiate the action_function
         if new_args or new_kwargs:
-            action_function = self.action_function(*new_args, **new_kwargs)
+            # plain-function actions that take arguments provide a ``configure`` factory
+            factory = getattr(self.action_function, "configure", self.action_function)
+            action_function = factory(*new_args, **new_kwargs)
         else:
             action_function = self.action_function
 

@@ -2,18 +2,29 @@
 
 ## bash
 
-Run the input as a `bash` script and return what it writes to standard output. The script runs with `-eo pipefail`, so a failing command stops the run with an error.
+Run a `bash` script and return what it writes to standard output. The script runs with `-eo pipefail`, so a failing command stops the run with an error.
 
 ### Arguments
 
-Use `bash` without `args` or `kwargs`: the pipeline's input is the script.
+Both are optional.
 
-- `script`: The script to run. It is filled from the pipeline's input.
-- `environment`: A mapping of environment variables that replaces the current environment. It cannot be set in a pipeline, only when calling the function from Python.
+- `script`: The script to run. Without it, the pipeline's input is the script. With it, the input is ignored.
+- `environment`: A mapping of environment variables that replaces the current environment.
 
-### Example
+Like other string arguments, `script` is rendered as a [Jinja](https://jinja.palletsprojects.com/) template first, so bash syntax such as `${#name}` needs to be wrapped in `{% raw %}`. Values inside `environment` are not rendered.
 
-The `starting_tag_pipeline` starts with an empty input, so an earlier action has to produce the script. This reads it from a file:
+### Examples
+
+```yaml
+starting_tag_pipeline:
+  - action: bash
+    kwargs:
+      script: printf %s "$(git describe --tags --abbrev=0)"
+```
+
+The output is returned as is, including any trailing newline. Here the result must be exactly a tag name, so the script writes it without one.
+
+To keep the script in a file, read it with an earlier action:
 
 ```yaml
 starting_tag_pipeline:
@@ -23,7 +34,7 @@ starting_tag_pipeline:
   - action: bash
 ```
 
-The output is returned as is, including any trailing newline. Here the result must be exactly a tag name, so write it without one. `latest-tag.sh` could contain:
+`latest-tag.sh` could contain:
 
 ```bash
 printf %s "$(git describe --tags --abbrev=0)"
