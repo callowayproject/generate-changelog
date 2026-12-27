@@ -1,19 +1,14 @@
 # Releasing
 
-## Setting Requirements
+This guide releases your project using `generate-changelog` to suggest what kind of release to make and to write the changelog, and [bump-my-version](https://github.com/callowayproject/bump-my-version) to change the version number.
 
-Your requirements are split into parts: `dev`, `prod`, and `test`. They exist in the directory `requirements`. `prod` requirements are required for your app to work properly. `dev` requirements are packages used to help develop this package, which include things for packaging the library and generating the changelog. `test` requirements are the libraries required to run tests.
+## Set up
 
-As you develop, you will likely only modify `requirements/prod.txt`.
+Configure bump-my-version to stamp the new version into your changelog, as described in [Incremental changelog with bump-my-version](recipes.md#incremental-changelog-with-bump-my-version).
 
+## Decide the version
 
-## Releasing your app
-
-Once you have developed and tested your app, or revisions to it, you need to release new version.
-
-### Deciding the version
-
-First decide how to increase the version. Using [semantic versioning](https://semver.org/):
+Using [semantic versioning](https://semver.org/):
 
 > Given a version number MAJOR.MINOR.PATCH, increment the:
 >
@@ -21,28 +16,34 @@ First decide how to increase the version. Using [semantic versioning](https://se
 > 2. MINOR version when you add functionality in a backwards-compatible manner, and
 > 3. PATCH version when you make backwards-compatible bug fixes.
 
-This is a judgement call, but here are some guidelines:
+`generate-changelog` can suggest one from your unreleased commits, using your [release rules](release-hinting.md):
 
-1. A database change should be a MINOR version bump at least.
-2. If the PATCH version is getting above `10`, as in `1.0.14`, it is acceptable to do a MINOR version.
-3. Dropping or adding support of a version of Python or another dependency should be at least a MINOR version.
+```console
+$ generate-changelog --skip-output-pipeline --output release-hint
+patch
+```
 
+The hint is a suggestion. If it is `no-release`, your rules found nothing worth releasing.
 
-### Versioning and releasing
+## Release
 
+1. Add the unreleased changes to `CHANGELOG.md`:
 
-Once you've decided how much of a version bump you are going to do, you will run one of three commands:
+    ```console
+    $ generate-changelog
+    ```
 
-`make release-patch` will automatically change the patch version, e.g. `1.1.1` to `1.1.2`.
+2. Review `CHANGELOG.md` and edit it if needed.
 
-`make release-minor` will automatically change the minor version, e.g. `1.1.1` to `1.2.0`.
+3. Bump the version, using `patch`, `minor`, or `major`. This replaces "Unreleased" with the new version, commits, and tags. `--allow-dirty` is needed because the changelog is not committed yet.
 
-`make release-major` will automatically change the major version, e.g. `1.1.1` to `2.0.0`.
+    ```console
+    $ bump-my-version bump --allow-dirty patch
+    ```
 
-Each of these commands do several things:
+4. Push the commit and the tag:
 
-1. Update the `CHANGELOG.md` file with the changes made since the last version, using the Git commit messages.
-2. Increments the appropriate version number in the appropriate way.
-3. Commits all the changes.
-4. Creates a Git tag with the version number.
-5. Pushes the repository and tags to the GitHub server.
+    ```console
+    $ git push
+    $ git push --tags
+    ```
