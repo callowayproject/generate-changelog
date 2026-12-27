@@ -34,7 +34,7 @@ jobs:
       run: uv run pytest
 
     - name: Upload coverage reports to Codecov
-      uses: codecov/codecov-action@v5
+      uses: codecov/codecov-action@v7
 
   tests-passed:
     # The required check. Every repo uses this name, so do not change it.
