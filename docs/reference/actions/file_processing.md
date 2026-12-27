@@ -27,9 +27,9 @@ starting_tag_pipeline:
 
 Write the input string to a file and return the input string.
 
-```{warning}
+::: warning
 The file must exist and be writable.
-```
+:::
 
 ### Arguments
 

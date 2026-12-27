@@ -1,0 +1,14 @@
+{
+  "name": "generate-changelog-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "gen": "uv run --group docs python scripts/generate_reference.py",
+    "dev": "npm run gen && vitepress dev",
+    "build": "npm run gen && vitepress build",
+    "preview": "npm run gen && vitepress preview"
+  },
+  "devDependencies": {
+    "vitepress": "2.0.0-alpha.21"
+  }
+}

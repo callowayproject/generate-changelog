@@ -62,14 +62,14 @@ output_pipeline:
 
 With a bit of configuration and custom templating, you can provide a link to each commit and a diff between versions on your git repository.
 
-Add the link to your repository as a [`configuration variable`][generate_changelog.configuration.Configuration.variables]:
+Add the link to your repository as a [`configuration variable`](/reference/api/configuration/#generate-changelog-configuration-configuration-variables):
 
 ```yaml
 variables:
   repo_url: https://github.com/coordt/generate-changelog
 ```
 
-Then create a `version_heading.md.jinja` file in `.github/changelog_templates/` or other [`configured template directory`][generate_changelog.configuration.Configuration.template_dirs]. Its contents should be similar to the following:
+Then create a `version_heading.md.jinja` file in `.github/changelog_templates/` or other [`configured template directory`](/reference/api/configuration/#generate-changelog-configuration-configuration-template-dirs). Its contents should be similar to the following:
 
 ```jinja
 ## {{ version.label }} ({{ version.date_time.strftime("%Y-%m-%d") }})
@@ -77,13 +77,13 @@ Then create a `version_heading.md.jinja` file in `.github/changelog_templates/` 
 [Compare the full difference.]({{ repo_url }}/compare/{{ version.previous_tag }}...{{ version.tag }})
 ```
 
-```{note}
+::: info
 If you use this pattern and generate the changelog before tagging the commit, the `version.tag` will always be `HEAD`.
 
 You will need to either manually change this or use an automated method such as [bump2version](https://github.com/c4urself/bump2version). [See below for more information.](#incremental-changelog-with-bump2version)
-```
+:::
 
-For showing a specific commit link, create a `commit.md.jinja` file in `.github/changelog_templates/` or other [`configured template directory`][generate_changelog.configuration.Configuration.template_dirs]. Its contents should include something like 
+For showing a specific commit link, create a `commit.md.jinja` file in `.github/changelog_templates/` or other [`configured template directory`](/reference/api/configuration/#generate-changelog-configuration-configuration-template-dirs). Its contents should include something like 
 ```jinja
 [{{ commit.short_sha }}]({{ repo_url }}/commit/{{ commit.sha }})
 ```

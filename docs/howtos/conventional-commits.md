@@ -2,36 +2,28 @@
 
 ## Configuration
 
-Add the [`ParseConventionalCommit`][generate_changelog.actions.metadata.ParseConventionalCommit] action to the `summary_pipeline` configuration.
+Add the [`ParseConventionalCommit`](/reference/api/actions/metadata/#generate-changelog-actions-metadata-parseconventionalcommit) action to the `summary_pipeline` configuration.
 
-```{literalinclude} ../../test/fixtures/conventional-commit.yaml
-:language: yaml
-:lines: 1-20
-:emphasize-lines: 9-12
+```yaml {9-12}
+<!--@include: ../../tests/fixtures/conventional-commit.yaml{1,20}-->
 ```
 
-Add the [`ParseBreakingChangeFooter`][generate_changelog.actions.metadata.ParseBreakingChangeFooter] action to the `body_pipeline` configuration.
+Add the [`ParseBreakingChangeFooter`](/reference/api/actions/metadata/#generate-changelog-actions-metadata-parsebreakingchangefooter) action to the `body_pipeline` configuration.
 
-```{literalinclude} ../../test/fixtures/conventional-commit.yaml
-:language: yaml
-:lines: 21-29
-:emphasize-lines: 2-5
+```yaml {2-5}
+<!--@include: ../../tests/fixtures/conventional-commit.yaml{21,29}-->
 ```
 
-Update the `group_by` configuration. This example orders it by the category (set by the [`commit_classifiers`][generate_changelog.configuration.Configuration.commit_classifiers) and then by the first scope, if it exists.
+Update the `group_by` configuration. This example orders it by the category (set by the [`commit_classifiers`](/reference/api/configuration/#generate-changelog-configuration-configuration-commit-classifiers) and then by the first scope, if it exists.
 
-```{literalinclude} ../../test/fixtures/conventional-commit.yaml
-:language: yaml
-:lines: 30-32
-:emphasize-lines: 2-3
+```yaml {2-3}
+<!--@include: ../../tests/fixtures/conventional-commit.yaml{30,32}-->
 ```
 
-Set the [`commit_classifiers`](configuration-commit_classifiers) configuration.
+Set the [`commit_classifiers`](configuration.md#configuration-commit-classifiers) configuration.
 
-```{literalinclude} ../../test/fixtures/conventional-commit.yaml
-:language: yaml
-:lines: 33-53
-:emphasize-lines: 2-21
+```yaml {2-21}
+<!--@include: ../../tests/fixtures/conventional-commit.yaml{33,53}-->
 ```
 
 The commit is classsified by the first rule that matches. So the rules in this example are:
