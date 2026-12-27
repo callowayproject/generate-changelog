@@ -27,24 +27,22 @@ jobs:
         with:
           attest-build-provenance-github: 'true'
 
-  call-release-github:
+  release-github:
     needs: build-package
     permissions:
       contents: write
-      packages: write
-      id-token: write
-    uses: ./.github/workflows/release-github.yaml
+    uses: callowayproject/.github/.github/workflows/release-github.yaml@main
     with:
       ref: ${{ inputs.ref }}
 
-  call-release-container:
+  release-container:
     needs: build-package
     permissions:
-      contents: write
+      contents: read
       packages: write
-      id-token: write
       attestations: write
-    uses: ./.github/workflows/release-container.yaml
+      id-token: write
+    uses: callowayproject/.github/.github/workflows/release-container.yaml@main
     with:
       ref: ${{ inputs.ref }}
 
