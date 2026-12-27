@@ -57,6 +57,8 @@ Each pipeline keeps a context. String values in `args` and `kwargs` are rendered
 - The result of every previous action, named by its `id`, or `result_<x>` if it has no `id`.
 - In the `starting_tag_pipeline` and `output_pipeline`, your [`variables`](../../howtos/configuration.md#configuration-variables).
 
+The templates escape HTML characters such as `<` and `&`. Add the `safe` filter to insert a value unchanged.
+
 This pipeline reuses the result of its first action in its third:
 
 ```yaml
@@ -70,6 +72,6 @@ output_pipeline:
       filename: CHANGELOG.md
   - action: PrefixString
     kwargs:
-      prefix: "{{ header }}"
+      prefix: "{{ header|safe }}"
   - action: stdout
 ```
